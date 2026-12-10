@@ -29,7 +29,8 @@
 
 ## 6. Verification
 
-- [ ] 6.1 Manual browser check against the seeded API at 375, 768 and 1280 px in both themes: create, rename and delete lists (with confirmation), the 5-list and full-list limits, the save menu from cards and the detail page (keyboard and mouse), the menu staying on screen at 375 px, tab switching with the URL, list order, countdowns, remove, no-lists and empty-list states, a no-longer-listed row, the error state with the API stopped, and a second tab updating; record the results in this file
+- [x] 6.1 Manual browser check against the seeded API at 375, 768 and 1280 px in both themes: create, rename and delete lists (with confirmation), the 5-list and full-list limits, the save menu from cards and the detail page (keyboard and mouse), the menu staying on screen at 375 px, tab switching with the URL, list order, countdowns, remove, no-lists and empty-list states, a no-longer-listed row, the error state with the API stopped, and a second tab updating; record the results in this file
+  - Result (2026-12-10): checked by the project owner in the browser. Found and fixed: "New list" in the save menu closed the menu; My lists had no way back to releases (added "Back to releases", restoring the previous list view).
 - [x] 6.2 Run `npm run lint`, `npm run format`, `npm run typecheck`, `npm test` and `npm run build` from the root; verify all pass with no new warnings and the initial bundle stays under 250 kB gzipped
 
 ## Workflow follow-up
