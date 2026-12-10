@@ -1,0 +1,367 @@
+schema: spec-driven
+
+context: |
+  Project: OTT Upcoming Releases Tracker. Visitors browse, filter, sort and
+  search upcoming movies, documentaries and shows across OTT platforms.
+  Source of truth for scope and decisions: docs/requirements.md (D1-D8, A1-A6).
+
+  Stack (fixed): React on Node 24, Python FastAPI REST API, SQLite.
+  Node 24 is pinned via .nvmrc and package.json engines.
+
+  Domain constraints:
+  - Release belongs to exactly one platform. The same title on two platforms
+    is two rows (D3, A2).
+  - Dates are ISO dates in UTC, no time-of-day, single region (A1, D8).
+  - Window is rolling: today through today + 12 months (A4, FR-2).
+  - Genres come from a fixed curated list (A3).
+  - Images are external URLs only, never hosted or uploaded by the app.
+  - Data enters only via a curated JSON seed/import script. No admin UI,
+    no auth, no scraping or live sync (D1, D6).
+
+  Out of scope for the MVP (do not spec or task these): accounts, watchlists,
+  notifications, admin CRUD, trailers, cast/crew, episodes, regional dates,
+  calendar view, deployment/CI.
+
+  Coding standards (apply to every design and task):
+  - Strict typing everywhere: TypeScript strict mode in the UI, type hints
+    with mypy strict in the API. No `any` / `Any`, no non-null `!` or
+    `# type: ignore` without a comment explaining why. Prefer `readonly` /
+    `Final` and union / `Literal` types over enums of loose strings.
+  - Names: TypeScript files kebab-case with role suffix
+    (releases.service.ts, release-card.component.tsx); Python modules
+    snake_case with role suffix (releases_service.py); classes PascalCase;
+    functions and variables camelCase in TypeScript and snake_case in
+    Python; constants UPPER_SNAKE_CASE; booleans read as is/has/can.
+  - Functions do one thing and stay under ~30 lines; files stay under ~300
+    lines. Split before exceeding. Max 3 parameters, else use an object.
+  - Early returns over deep nesting. No dead code, no commented-out code,
+    no magic numbers or strings (name them as constants).
+  - Comments explain why, never what. Public service methods get a short
+    doc comment only when behaviour is not obvious from the name.
+  - Lint and format (ESLint + Prettier for the UI, Ruff for the API) must
+    pass before a task is done.
+  - Dependencies: add a new package only with a reason noted in design.md.
+
+  Backend design (FastAPI, layered feature modules):
+  - One module per feature: router -> service -> repository.
+    Routers handle HTTP only (parse, validate, map status codes).
+    Services hold business rules and know nothing about HTTP or SQL.
+    Repositories are the only layer that touches SQLite.
+  - Dependencies point inward only. A router never calls a repository.
+    No cross-module imports of internals; export a service instead.
+  - DTOs (Pydantic models) at the edge for every request. Entities and
+    response DTOs are separate types. Never return raw DB rows.
+  - Shared code lives in a `common/` module (exception handlers,
+    dependencies, constants).
+    Feature code never imports from another feature's folder directly.
+  - Configuration via pydantic-settings with a validated schema. No
+    os.environ reads outside the config module.
+  - Dates: the "today" used for the rolling window comes from an injected
+    clock so it can be fixed in tests.
+
+  API conventions:
+  - REST, plural nouns, kebab-case paths: GET /releases, GET /releases/:id.
+    Version under a global prefix (/api/v1).
+  - Lists return an envelope: { data: [], meta: { page, pageSize, total } }.
+    Defaults and a max pageSize are defined once as constants.
+  - Errors share one shape from a global exception handler:
+    { statusCode, error, message, details? }. 400 for invalid params,
+    404 for unknown ids, never 200 with an error body.
+  - Filter and sort params are whitelisted. Unknown sort fields are a 400.
+  - Parameterised queries only. Never build SQL by string concatenation.
+
+  Frontend design (React, function components + hooks):
+  - Function components only, React.memo for presentational components,
+    hooks for state, custom hooks over class components and HOCs, lists
+    rendered with a stable `key`.
+  - Feature folders (features/releases/...) with a smart container
+    component and dumb presentational components that take props and call
+    callbacks. Presentational components never call services.
+  - All HTTP goes through typed API services in a data-access layer.
+    Components never use fetch directly. Map API DTOs to view models
+    in that layer.
+  - Filter, sort and search state lives in the URL query params so views are
+    shareable and survive reload.
+  - Effects: prefer data hooks over useEffect; a manual subscription or
+    request inside useEffect must clean up on unmount.
+
+  UI standards (Tailwind CSS):
+  - Tailwind utility classes in JSX only. No custom CSS files or
+    inline styles except where Tailwind cannot express it, and then it is
+    noted in design.md.
+  - Design tokens (colors, font sizes, spacing, radii, breakpoints) are
+    defined once in the Tailwind theme config. No hardcoded hex or px
+    values in JSX.
+  - Mobile-first: base classes target mobile, then sm/md/lg modifiers.
+    Design states how filters and the release grid behave at each
+    breakpoint.
+  - Repeated utility groups become React components, not @apply blocks.
+  - Accessibility (WCAG 2.1 AA): semantic HTML, visible focus states,
+    full keyboard operation, AA colour contrast, labelled form controls,
+    meaningful alt text for external images, aria-live for result updates.
+  - Every data view defines four states: loading, empty, error, and
+    image-failed fallback. No view ships without all four.
+
+  Testing standards:
+  - Unit tests are fast and offline. No network, no real clock, no shared
+    state between tests. Use a fixed clock for date-window logic.
+  - Name tests by behaviour: "returns 400 when sort field is unknown".
+    Structure as arrange / act / assert.
+  - Repository tests run against an in-memory SQLite database.
+  - Every bug fix starts with a failing test that reproduces it.
+
+  Security and configuration:
+  - No secrets in the repo. Config comes from environment variables with a
+    committed .env.example.
+  - CORS is an explicit allowlist, not `*`. Validate and whitelist all input
+    (Pydantic models with extra="forbid").
+  - External image URLs must be https and rendered with
+    referrerpolicy="no-referrer" and loading="lazy". Never trust them as
+    HTML.
+  - Log with the Python logging module, never print or console.log. Do not
+    log full request bodies.
+
+  Git, commits and pull requests:
+  - Conventional Commits: type(scope): summary, imperative, under 72 chars
+    (feat, fix, refactor, test, docs, chore). Body explains why.
+  - One logical change per commit. Branches named type/short-description.
+  - PRs are small and focused, with a description of what and why, the
+    requirement IDs delivered, how it was tested, and screenshots for UI.
+  - Never mention Claude, AI, or any assistant in commit messages, PR
+    titles, PR descriptions or code comments. No Co-Authored-By or
+    "generated with" lines. Commits are authored by the human developer only.
+  - Never commit secrets, .env files, build output or local settings.
+
+  Repository structure:
+  - Monorepo: apps/api (FastAPI), apps/web (React), packages/shared
+    (API request/response types and constants for the UI, generated from
+    the API's OpenAPI schema). The UI must import contract types from
+    packages/shared, never redefine them.
+  - Root scripts run lint, typecheck, test and build for all workspaces.
+
+  Database and migrations:
+  - Schema changes happen only through versioned, ordered migration files
+    committed to the repo. No manual schema edits, no schema sync on boot.
+  - Migrations are forward-only and idempotent where possible. Seed data is
+    separate from migrations.
+
+  Error handling, logging and observability:
+  - Never swallow errors. Catch only to handle, translate or add context,
+    then rethrow or return a typed error. Use domain exceptions in services
+    and map them to HTTP codes in one global exception handler.
+  - Logs are structured (JSON) with level, message and requestId. Each
+    request gets a correlation ID (X-Request-Id), propagated to its logs.
+  - Expose GET /health (liveness plus a DB check). Log request method,
+    path, status and duration. Never log PII or secrets.
+
+  Performance budgets:
+  - Initial React bundle under 250 kB gzipped. Feature routes are
+    lazy-loaded. Fail the build on budget breach (bundle size check in the
+    build script).
+  - Images use loading="lazy" with explicit width/height or aspect-ratio to
+    avoid layout shift. Lists are paginated, never unbounded.
+  - API p95 under 300 ms at ~5,000 rows. Debounce search input (300 ms).
+
+  Documentation:
+  - Update README (setup, scripts, env vars) in the same change that alters
+    them. Document every new env var in .env.example.
+  - Architectural decisions live in design.md. Keep docs short and current.
+
+  Definition of done (every task and change):
+  - Acceptance scenarios pass; unit tests added; lint, format and typecheck
+    clean; no new warnings; UI has all four states and passes the
+    accessibility check; README/.env.example updated if affected;
+    requirement IDs delivered are listed; no out-of-scope work included.
+
+  Product decisions (settled; do not reopen without the user):
+  - Platforms (exact ids and labels): netflix "Netflix", jiohotstar
+    "JioHotstar", sonyliv "SonyLIV". Types: movie "Movie", documentary
+    "Documentary", show "Show" (a show is one row per season premiere).
+  - Genres, exactly these 19: Action, Adventure, Animation, Biography,
+    Comedy, Crime, Drama, Family, Fantasy, History, Horror, Music, Mystery,
+    Reality, Romance, Sci-Fi, Sport, Thriller, War.
+  - Data is fictional sample data. No real titles, no scraping of any
+    streaming site, never real titles with invented dates (that presents
+    false release information as real). Real people, missions or brands
+    must not appear in seed titles. The header always shows the note
+    "Sample data: titles and dates are fictional".
+  - Dates display as "14 Mar 2027" (en-IN locale, UTC, day month year).
+
+  Seed data (seed/releases.json):
+  - 72 rows: 24 per platform, each 12 movies, 6 documentaries, 6 shows.
+    Every one of the 19 genres appears. Fictional, mostly India-flavoured
+    titles; at least one title (e.g. "Monsoon Letters") on all three
+    platforms.
+  - Rows use releaseOffsetDays (0..365, include both 0 and 365) instead of
+    absolute dates, resolved against the import clock, so the data never
+    goes stale. Row fields: title, description, releaseOffsetDays,
+    posterUrl, genres, type, platform.
+  - Every row has a stable stock poster:
+    https://picsum.photos/seed/<platform>-<title-slug>/400/600.
+  - Import is all-or-nothing: validate every row, report rejected rows,
+    write nothing if any row fails. Unique key (title, platform, date).
+
+  Pinned toolchain and versions:
+  - Node 24 (.nvmrc "24", engines ">=24 <25"), npm workspaces, installed
+    with nvm. Every npm command runs after `nvm use`.
+  - Python 3.10+. API deps: fastapi, uvicorn, pydantic-settings, stdlib
+    sqlite3 (no ORM). Dev: pytest (filterwarnings = error), mypy strict
+    with the pydantic plugin, ruff (line length 100), httpx2 for the test
+    client (httpx is deprecated by Starlette).
+  - The API venv is apps/api/.venv, created by apps/api/scripts/setup.sh,
+    which falls back to a pip-less venv plus `python3 -m pip --python`
+    when ensurepip is missing. apps/api has a package.json whose scripts
+    wrap the venv so root npm scripts cover all workspaces.
+  - Web: React 19, Vite 6, TypeScript ~5.6 strict, Tailwind CSS v3,
+    react-router v7, Vitest 3 + jsdom, Testing Library + user-event,
+    axe-core used directly (not vitest-axe), ESLint 9 flat config with
+    jsx-a11y and react-hooks, Prettier, size-limit (250 kB gzip on
+    dist/assets/*.js, run inside `npm run build`).
+  - Root scripts: setup, lint, format, typecheck, test, build,
+    generate:types, db:migrate, db:seed, dev:api, dev:web.
+
+  Shared contract (packages/shared, package @ott/shared):
+  - openapi.json exported from FastAPI, then src/api-types.ts generated
+    with openapi-typescript (`npm run generate:types`). Never hand-edit.
+  - src/constants.ts holds PLATFORMS, RELEASE_TYPES, GENRES, SORT_OPTIONS,
+    DEFAULT_SORT, DEFAULT_PAGE=1, DEFAULT_PAGE_SIZE=20, MAX_PAGE_SIZE=100,
+    SEARCH_MAX_LENGTH=100, each checked exhaustively against the generated
+    unions at compile time.
+
+  Database schema (migration 0001_create_releases.sql):
+  - releases(id, title 1-200 chars, description 1-2000 chars,
+    release_date ISO TEXT, poster_url https or NULL, type, platform) with
+    CHECK constraints and UNIQUE(title, platform, release_date).
+  - release_genres(release_id, genre) join table, ON DELETE CASCADE.
+  - Indexes: (release_date, id), (platform, release_date),
+    release_genres(genre, release_id).
+  - Migrations run from a numbered-file runner with a tracking table;
+    database file apps/api/data/ott.sqlite (git-ignored).
+
+  API contract details:
+  - GET /api/v1/health, GET /api/v1/releases, GET /api/v1/releases/{id}.
+  - List params: platform, type, genre (repeatable; OR within a param,
+    AND across params, duplicates ignored), q (1-100 chars, title-only,
+    case-insensitive substring, LIKE wildcards escaped), sort (releaseDate
+    | -releaseDate | title | -title, default releaseDate), page (>= 1),
+    pageSize (1-100, default 20). Unknown params are a 400.
+  - Every ORDER BY ends with id ASC as the tiebreaker; titles sort
+    COLLATE NOCASE. Only rows inside the rolling window are returned,
+    including by id (outside the window is a 404).
+  - JSON is camelCase (Pydantic aliases with populate_by_name). Query
+    params are a Pydantic model read with Annotated[Model, Query()].
+  - Env vars (OTT_ prefix): OTT_DATABASE_PATH, OTT_CORS_ORIGINS
+    (comma-separated, at least one, "*" rejected), OTT_LOG_LEVEL.
+    A missing or unopenable database gives a 503 in the error shape.
+  - The X-Request-Id middleware also turns unhandled errors into a logged
+    500 in the error shape.
+  - Performance is proven by a test that seeds 5,000 rows and asserts
+    p95 under 300 ms.
+
+  Web structure and behaviour:
+  - src/app (app.container, app-shell, app-router with lazy routes and a
+    Suspense fallback), src/data-access (api-client, release-query,
+    release.view-model, releases.service), src/features/releases
+    (containers, hooks, presentational components), src/ui (button with
+    primary/secondary variants, focus-ring constant, use-document-title),
+    src/test (setup, axe helper, fixtures, location probe).
+  - Routes: "/" list, "/releases/:releaseId" detail, anything else
+    redirects to "/". A non-numeric id shows not-found without a request.
+  - URL params mirror the API names (platform, type, genre, q, sort,
+    page) and only non-default values are written. Invalid values are
+    dropped on read. Changing filters, search or sort resets page to 1.
+  - Data hooks return an AsyncState union (loading | success | empty |
+    error | not-found) and abort in-flight requests with AbortController.
+    Search is debounced 300 ms and sends one request.
+  - Card links pass the list query in router state; "Back to results"
+    restores the exact list view. Paging moves focus to the page heading.
+  - Document titles: "<page> · OTT Release Tracker". App name "OTT Release
+    Tracker", tagline "Upcoming on Netflix, JioHotstar and SonyLIV". List
+    heading "Upcoming releases".
+  - Layout: filter sidebar (grid-cols-sidebar, 16rem) from md up; below md
+    the filters sit behind a "Filters" toggle button. Poster grid is
+    2 columns on mobile, more at sm/lg/xl. Aspect ratio 2:3 for posters.
+  - Image fallback: a dark gradient box showing the title, used when the
+    URL is null or the image fails to load.
+
+  Visual theme (streaming-service style, no real brand assets):
+  - Dark theme. Tokens: canvas #141414, surface #1f1f1f, ink #ffffff,
+    muted #b3b3b3, accent #e50914 (decoration, bold large app name, focus
+    ring), accent-strong #b20710 (primary button backgrounds; white on
+    #e50914 fails AA for small text), placeholder #2f2f2f,
+    placeholder-ink #e5e5e5. A test asserts AA contrast for every text
+    pair and 3:1 for the focus ring.
+  - Never use any streaming service's logo, wordmark or name as branding.
+  - Home: header with black-to-canvas gradient and a bold uppercase red
+    app name; borderless poster cards that zoom slightly on hover/focus
+    (disabled for reduced motion); metadata line "date · platform ·
+    type"; genre pills; red primary buttons; dark inputs.
+  - Detail: hero with a blurred, dimmed copy of the poster behind it, the
+    poster, a large title, a metadata list (release date, platform, type,
+    genres) and the description.
+
+  Local development quirks:
+  - Default ports: API 8000, web 5173. If 8000 is busy, run the API on
+    another port (this machine uses 8010) and set VITE_API_BASE_URL in
+    apps/web/.env.local; restart Vite after changing env files.
+  - Stop background servers by PID, never with a `pkill -f` pattern that
+    can match the current shell.
+  - Tests that read document.title must wait for it (it is set in an
+    effect); routing tests must await the lazy chunk before asserting.
+
+  Change slicing: foundations-and-seed, releases-api, releases-ui. Each
+  change must leave the app runnable or testable on its own.
+
+rules:
+  proposal:
+    - State what is out of scope, referencing the MVP out-of-scope list.
+    - Reference the requirement IDs (FR-n, D-n) the change satisfies.
+    - Keep proposals under 400 words.
+    - Always state what is out of scope.
+    - Name the agent's trigger, tools, and what it is allowed to change.
+  specs:
+    - Reference requirement IDs (FR-n, NFR, D-n) in each requirement.
+    - Every requirement needs at least one scenario in WHEN/THEN form.
+    - Specify behaviour for empty results, invalid query params (400) and
+      missing ids (404) wherever the capability exposes them.
+    - Pagination requirements must state a stable tiebreaker sort.
+    - UI requirements state loading, empty, error and image-fallback
+      behaviour, and the responsive behaviour per breakpoint.
+    - API requirements state the response envelope and error shape.
+  design:
+    - Record the decision on seed date handling (relative vs absolute).
+    - Show the layer breakdown (router / service / repository, or
+      container / presentational component) for each new feature.
+    - Confirm the change fits the repo structure and states any migration
+      it needs.
+    - List new dependencies with a one-line justification.
+    - Note any index added and the query it serves (p95 < 300 ms at ~5,000 rows).
+    - Use the exact values in context (ids, labels, genres, tokens, param
+      names, defaults) rather than inventing new ones.
+  tasks:
+    - Include unit tests alongside the code they cover. API query logic and
+      React components are required test targets.
+    - Keep tasks small enough to finish and verify in one sitting.
+    - Each UI task lists loading/empty/error states and an accessibility
+      check (keyboard + contrast) in its done criteria.
+    - Add a documentation task when setup, scripts or env vars change.
+    - Include a lint + format + typecheck pass as the last task of each
+      change.
+    - End each UI change with a manual browser check at 375, 768 and
+      1280 px against the seeded API, recorded in tasks.md.
+    - Mark a task done only after its own tests, lint and typecheck pass.
+
+operations:
+  apply:
+    guidance:
+      - Run the relevant tests, lint and typecheck before marking a task done.
+      - Follow the coding standards in context. Prefer small, readable
+        functions over clever ones, and refactor in the same task rather
+        than leaving cleanup for later.
+      - Do not implement anything listed as out of scope.
+      - When committing or opening a PR, follow the Git rules in context and
+        never mention Claude or AI in messages or descriptions.
+      - Check the Definition of done before marking a change complete.
+  archive:
+    guidance:
+      - Summarize which requirement IDs the change delivered.

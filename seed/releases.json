@@ -1,0 +1,862 @@
+[
+  {
+    "title": "The Last Ferry to Kochi",
+    "description": "Two strangers share the final ferry of the monsoon season and an evening that changes both their plans.",
+    "releaseOffsetDays": 0,
+    "posterUrl": "https://picsum.photos/seed/netflix-the-last-ferry-to-kochi/400/600",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Signal Lost",
+    "description": "A satellite engineer in Bengaluru picks up a transmission that seems to come from next week.",
+    "releaseOffsetDays": 18,
+    "posterUrl": "https://picsum.photos/seed/netflix-signal-lost/400/600",
+    "genres": [
+      "Thriller",
+      "Sci-Fi"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Paper Kings",
+    "description": "A small-town printing press becomes the centre of a counterfeit empire.",
+    "releaseOffsetDays": 33,
+    "posterUrl": "https://picsum.photos/seed/netflix-paper-kings/400/600",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Grandma's Gold",
+    "description": "Three cousins race across Rajasthan to find the jewellery their grandmother swears she buried.",
+    "releaseOffsetDays": 48,
+    "posterUrl": "https://picsum.photos/seed/netflix-grandma-s-gold/400/600",
+    "genres": [
+      "Comedy",
+      "Family"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Night Shift at Ward 9",
+    "description": "A junior doctor notices that patients on one ward keep asking for a nurse who does not exist.",
+    "releaseOffsetDays": 63,
+    "posterUrl": "https://picsum.photos/seed/netflix-night-shift-at-ward-9/400/600",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Iron Monsoon",
+    "description": "A disgraced coast guard officer leads a rescue through a cyclone.",
+    "releaseOffsetDays": 78,
+    "posterUrl": "https://picsum.photos/seed/netflix-iron-monsoon/400/600",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "The Cartographer's Daughter",
+    "description": "In 1890s Calcutta, a mapmaker's daughter finishes the survey her father could not.",
+    "releaseOffsetDays": 93,
+    "posterUrl": "https://picsum.photos/seed/netflix-the-cartographer-s-daughter/400/600",
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Laugh Track",
+    "description": "A failing stand-up comic discovers his heckler is his long-lost twin.",
+    "releaseOffsetDays": 108,
+    "posterUrl": "https://picsum.photos/seed/netflix-laugh-track/400/600",
+    "genres": [
+      "Comedy"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Moonlight Mechanics",
+    "description": "A robot repair girl and her clockwork cat set out to fix the moon.",
+    "releaseOffsetDays": 123,
+    "posterUrl": "https://picsum.photos/seed/netflix-moonlight-mechanics/400/600",
+    "genres": [
+      "Animation",
+      "Family",
+      "Adventure"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Second Innings",
+    "description": "A retired cricketer coaches a village team that has never won a match.",
+    "releaseOffsetDays": 138,
+    "posterUrl": "https://picsum.photos/seed/netflix-second-innings/400/600",
+    "genres": [
+      "Drama",
+      "Sport"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Echoes of Hampi",
+    "description": "An archaeology student hears voices among the ruins that know her name.",
+    "releaseOffsetDays": 153,
+    "posterUrl": "https://picsum.photos/seed/netflix-echoes-of-hampi/400/600",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Monsoon Letters",
+    "description": "A postman delivers letters written decades ago and reunites a town's lost loves.",
+    "releaseOffsetDays": 168,
+    "posterUrl": "https://picsum.photos/seed/netflix-monsoon-letters/400/600",
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "type": "movie",
+    "platform": "netflix"
+  },
+  {
+    "title": "Salt and Steel",
+    "description": "How the salt pans of Gujarat shaped a century of trade and protest.",
+    "releaseOffsetDays": 183,
+    "posterUrl": "https://picsum.photos/seed/netflix-salt-and-steel/400/600",
+    "genres": [
+      "History"
+    ],
+    "type": "documentary",
+    "platform": "netflix"
+  },
+  {
+    "title": "Tiger Corridor",
+    "description": "A year with the rangers protecting a wildlife corridor in central India.",
+    "releaseOffsetDays": 198,
+    "posterUrl": "https://picsum.photos/seed/netflix-tiger-corridor/400/600",
+    "genres": [
+      "Adventure"
+    ],
+    "type": "documentary",
+    "platform": "netflix"
+  },
+  {
+    "title": "The Code Breakers of Pune",
+    "description": "Untold stories of the analysts who decoded wartime signals.",
+    "releaseOffsetDays": 213,
+    "posterUrl": "https://picsum.photos/seed/netflix-the-code-breakers-of-pune/400/600",
+    "genres": [
+      "History",
+      "Biography"
+    ],
+    "type": "documentary",
+    "platform": "netflix"
+  },
+  {
+    "title": "Street Food Republic",
+    "description": "Night markets across six Indian cities and the families who run them.",
+    "releaseOffsetDays": 228,
+    "posterUrl": "https://picsum.photos/seed/netflix-street-food-republic/400/600",
+    "genres": [
+      "Reality"
+    ],
+    "type": "documentary",
+    "platform": "netflix"
+  },
+  {
+    "title": "Raga Rising",
+    "description": "A young sitar player's journey from temple courtyards to world stages.",
+    "releaseOffsetDays": 243,
+    "posterUrl": "https://picsum.photos/seed/netflix-raga-rising/400/600",
+    "genres": [
+      "Music",
+      "Biography"
+    ],
+    "type": "documentary",
+    "platform": "netflix"
+  },
+  {
+    "title": "The Long Swim",
+    "description": "An open-water swimmer attempts to cross the Palk Strait.",
+    "releaseOffsetDays": 258,
+    "posterUrl": "https://picsum.photos/seed/netflix-the-long-swim/400/600",
+    "genres": [
+      "Sport",
+      "Biography"
+    ],
+    "type": "documentary",
+    "platform": "netflix"
+  },
+  {
+    "title": "Hostel Diaries - Season 1",
+    "description": "First-year engineering students survive exams, crushes and a haunted corridor.",
+    "releaseOffsetDays": 273,
+    "posterUrl": "https://picsum.photos/seed/netflix-hostel-diaries-season-1/400/600",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "type": "show",
+    "platform": "netflix"
+  },
+  {
+    "title": "Blue Line - Season 2",
+    "description": "The metro police unit returns to hunt a pickpocket ring with political ties.",
+    "releaseOffsetDays": 288,
+    "posterUrl": "https://picsum.photos/seed/netflix-blue-line-season-2/400/600",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "type": "show",
+    "platform": "netflix"
+  },
+  {
+    "title": "The Palace Accountant - Season 1",
+    "description": "A royal accountant uncovers the debts that could topple a princely state.",
+    "releaseOffsetDays": 303,
+    "posterUrl": "https://picsum.photos/seed/netflix-the-palace-accountant-season-1/400/600",
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "type": "show",
+    "platform": "netflix"
+  },
+  {
+    "title": "Starship Saraswati - Season 3",
+    "description": "The crew of India's first deep-space vessel faces mutiny far from home.",
+    "releaseOffsetDays": 318,
+    "posterUrl": "https://picsum.photos/seed/netflix-starship-saraswati-season-3/400/600",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "type": "show",
+    "platform": "netflix"
+  },
+  {
+    "title": "Kitchen Wars - Season 4",
+    "description": "Home cooks compete in regional cuisine challenges judged by street vendors.",
+    "releaseOffsetDays": 333,
+    "posterUrl": "https://picsum.photos/seed/netflix-kitchen-wars-season-4/400/600",
+    "genres": [
+      "Reality"
+    ],
+    "type": "show",
+    "platform": "netflix"
+  },
+  {
+    "title": "Dark Waters - Season 1",
+    "description": "A drowned village resurfaces in a drought, along with its secrets.",
+    "releaseOffsetDays": 348,
+    "posterUrl": "https://picsum.photos/seed/netflix-dark-waters-season-1/400/600",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "type": "show",
+    "platform": "netflix"
+  },
+  {
+    "title": "Kabaddi Kings",
+    "description": "A women's kabaddi team from Haryana fights for a place at the nationals.",
+    "releaseOffsetDays": 8,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-kabaddi-kings/400/600",
+    "genres": [
+      "Sport",
+      "Drama"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "The Ninth Floor",
+    "description": "An office tower's elevator keeps stopping at a floor that was never built.",
+    "releaseOffsetDays": 365,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-the-ninth-floor/400/600",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Wedding Season",
+    "description": "A wedding planner falls for the groom's best man while running five weddings in one week.",
+    "releaseOffsetDays": 38,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-wedding-season/400/600",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Operation Desert Rose",
+    "description": "An intelligence officer goes undercover at a border fair to stop a smuggling ring.",
+    "releaseOffsetDays": 53,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-operation-desert-rose/400/600",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "The Banyan Tree",
+    "description": "Three generations gather to decide the fate of the family home.",
+    "releaseOffsetDays": 68,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-the-banyan-tree/400/600",
+    "genres": [
+      "Drama",
+      "Family"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Ghosts of Goa",
+    "description": "A group of friends rent a beach villa that comes with very opinionated ghosts.",
+    "releaseOffsetDays": 83,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-ghosts-of-goa/400/600",
+    "genres": [
+      "Comedy",
+      "Horror"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Captain Comet",
+    "description": "A boy who can talk to stars must save the night sky from going dark.",
+    "releaseOffsetDays": 98,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-captain-comet/400/600",
+    "genres": [
+      "Animation",
+      "Family",
+      "Fantasy"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Fault Lines",
+    "description": "A seismologist warns of an earthquake that the city refuses to believe.",
+    "releaseOffsetDays": 113,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-fault-lines/400/600",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Red Ledger",
+    "description": "A tax inspector follows a trail of missing money into a film studio.",
+    "releaseOffsetDays": 128,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-red-ledger/400/600",
+    "genres": [
+      "Crime",
+      "Mystery"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "The Lost Regiment",
+    "description": "A forgotten regiment holds a mountain pass through a brutal winter.",
+    "releaseOffsetDays": 143,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-the-lost-regiment/400/600",
+    "genres": [
+      "War",
+      "History",
+      "Action"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Kites Over Lucknow",
+    "description": "A kite-maker and a calligrapher fall in love during the city's festival season.",
+    "releaseOffsetDays": 158,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-kites-over-lucknow/400/600",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Monsoon Letters",
+    "description": "A postman delivers letters written decades ago and reunites a town's lost loves.",
+    "releaseOffsetDays": 173,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-monsoon-letters/400/600",
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "type": "movie",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "River Gods",
+    "description": "The rivers of the subcontinent and the civilisations that grew along them.",
+    "releaseOffsetDays": 188,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-river-gods/400/600",
+    "genres": [
+      "History"
+    ],
+    "type": "documentary",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Behind the Boundary",
+    "description": "A season inside a domestic cricket team's dressing room.",
+    "releaseOffsetDays": 203,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-behind-the-boundary/400/600",
+    "genres": [
+      "Sport"
+    ],
+    "type": "documentary",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Stitch by Stitch",
+    "description": "Weavers of Varanasi keep a centuries-old craft alive.",
+    "releaseOffsetDays": 218,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-stitch-by-stitch/400/600",
+    "genres": [
+      "Biography"
+    ],
+    "type": "documentary",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Wild Western Ghats",
+    "description": "Rare species and the scientists racing to document them.",
+    "releaseOffsetDays": 233,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-wild-western-ghats/400/600",
+    "genres": [
+      "Adventure"
+    ],
+    "type": "documentary",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Voices of the Valley",
+    "description": "Folk songs of Kashmir recorded before they disappear.",
+    "releaseOffsetDays": 248,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-voices-of-the-valley/400/600",
+    "genres": [
+      "Music",
+      "History"
+    ],
+    "type": "documentary",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Mission Moonshot Files",
+    "description": "Engineers recall the moments that defined a fictional lunar programme.",
+    "releaseOffsetDays": 263,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-mission-moonshot-files/400/600",
+    "genres": [
+      "History",
+      "Sci-Fi"
+    ],
+    "type": "documentary",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Campus Confidential - Season 2",
+    "description": "A student journalist investigates a cheating scandal at an elite university.",
+    "releaseOffsetDays": 278,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-campus-confidential-season-2/400/600",
+    "genres": [
+      "Drama",
+      "Mystery"
+    ],
+    "type": "show",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "The Family Business - Season 1",
+    "description": "A spice trading family hides a dangerous second ledger.",
+    "releaseOffsetDays": 293,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-the-family-business-season-1/400/600",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "type": "show",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Dance Floor Dreams - Season 5",
+    "description": "Dancers from small towns compete for a place in a national troupe.",
+    "releaseOffsetDays": 308,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-dance-floor-dreams-season-5/400/600",
+    "genres": [
+      "Reality",
+      "Music"
+    ],
+    "type": "show",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Kingdom of Sand - Season 1",
+    "description": "Rival desert clans fight over a well said to grant prophecy.",
+    "releaseOffsetDays": 323,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-kingdom-of-sand-season-1/400/600",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "War"
+    ],
+    "type": "show",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Detective Iyer - Season 2",
+    "description": "A retired schoolteacher solves murders in her Chennai neighbourhood.",
+    "releaseOffsetDays": 338,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-detective-iyer-season-2/400/600",
+    "genres": [
+      "Mystery",
+      "Crime"
+    ],
+    "type": "show",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "Startup Street - Season 1",
+    "description": "Four friends burn through savings to launch an app nobody understands.",
+    "releaseOffsetDays": 353,
+    "posterUrl": "https://picsum.photos/seed/jiohotstar-startup-street-season-1/400/600",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "type": "show",
+    "platform": "jiohotstar"
+  },
+  {
+    "title": "The Scam Archive",
+    "description": "A journalist reopens a forgotten stock market fraud from the 1990s.",
+    "releaseOffsetDays": 13,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-the-scam-archive/400/600",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Last Stop Shimla",
+    "description": "Two rival travel vloggers get stuck on the same toy train.",
+    "releaseOffsetDays": 28,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-last-stop-shimla/400/600",
+    "genres": [
+      "Romance",
+      "Comedy"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Black Ice",
+    "description": "A trekking guide must lead a fugitive across a frozen pass.",
+    "releaseOffsetDays": 0,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-black-ice/400/600",
+    "genres": [
+      "Thriller",
+      "Action"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "The Silent Witness",
+    "description": "The only witness to a murder is a child who refuses to speak.",
+    "releaseOffsetDays": 58,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-the-silent-witness/400/600",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Hockey Hearts",
+    "description": "A tribal school team gets one shot at a national hockey tournament.",
+    "releaseOffsetDays": 73,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-hockey-hearts/400/600",
+    "genres": [
+      "Sport",
+      "Family"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Brass Band Baaraat",
+    "description": "A struggling wedding band gets booked for the wedding of the decade.",
+    "releaseOffsetDays": 88,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-brass-band-baaraat/400/600",
+    "genres": [
+      "Comedy",
+      "Music"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "The Forgotten Empress",
+    "description": "The life of a queen who ruled through famine and war.",
+    "releaseOffsetDays": 103,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-the-forgotten-empress/400/600",
+    "genres": [
+      "History",
+      "Biography",
+      "Drama"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Neon Nights",
+    "description": "A taxi driver in Mumbai becomes the key witness against a nightclub cartel.",
+    "releaseOffsetDays": 118,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-neon-nights/400/600",
+    "genres": [
+      "Crime",
+      "Action"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "The Mango Orchard",
+    "description": "Siblings return to their late father's orchard to settle an old feud.",
+    "releaseOffsetDays": 133,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-the-mango-orchard/400/600",
+    "genres": [
+      "Family",
+      "Drama"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Spirit Lake",
+    "description": "Campers on a Himalayan lake wake to find the shore has moved.",
+    "releaseOffsetDays": 148,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-spirit-lake/400/600",
+    "genres": [
+      "Horror",
+      "Fantasy"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Brush with Fame",
+    "description": "A forger is hired to paint a masterpiece for a museum opening.",
+    "releaseOffsetDays": 163,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-brush-with-fame/400/600",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Monsoon Letters",
+    "description": "A postman delivers letters written decades ago and reunites a town's lost loves.",
+    "releaseOffsetDays": 178,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-monsoon-letters/400/600",
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "type": "movie",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Fields of Gold",
+    "description": "The athletes behind India's track and field revival.",
+    "releaseOffsetDays": 193,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-fields-of-gold/400/600",
+    "genres": [
+      "Sport",
+      "Biography"
+    ],
+    "type": "documentary",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Bollywood Before Colour",
+    "description": "The studios, songs and stars of black-and-white Hindi cinema.",
+    "releaseOffsetDays": 208,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-bollywood-before-colour/400/600",
+    "genres": [
+      "History",
+      "Music"
+    ],
+    "type": "documentary",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "The Bridge Builders",
+    "description": "Engineers who connected the Northeast across its rivers.",
+    "releaseOffsetDays": 223,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-the-bridge-builders/400/600",
+    "genres": [
+      "History"
+    ],
+    "type": "documentary",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Deep Blue Andaman",
+    "description": "Divers explore coral reefs around the Andaman Islands.",
+    "releaseOffsetDays": 238,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-deep-blue-andaman/400/600",
+    "genres": [
+      "Adventure"
+    ],
+    "type": "documentary",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Chess Prodigies",
+    "description": "Three child grandmasters prepare for the same tournament.",
+    "releaseOffsetDays": 253,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-chess-prodigies/400/600",
+    "genres": [
+      "Sport",
+      "Biography"
+    ],
+    "type": "documentary",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "The Spice Route",
+    "description": "Retracing the ancient trade routes from Kerala to the Mediterranean.",
+    "releaseOffsetDays": 268,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-the-spice-route/400/600",
+    "genres": [
+      "History",
+      "Adventure"
+    ],
+    "type": "documentary",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Courtroom 7 - Season 3",
+    "description": "A public defender takes on cases nobody else will touch.",
+    "releaseOffsetDays": 283,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-courtroom-7-season-3/400/600",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "type": "show",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Undercover Chef - Season 1",
+    "description": "A food critic works incognito in kitchens across the country.",
+    "releaseOffsetDays": 298,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-undercover-chef-season-1/400/600",
+    "genres": [
+      "Comedy",
+      "Reality"
+    ],
+    "type": "show",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "The Royal Detective - Season 2",
+    "description": "A prince solves crimes in his own palace in 1920s Mysore.",
+    "releaseOffsetDays": 313,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-the-royal-detective-season-2/400/600",
+    "genres": [
+      "Mystery",
+      "History"
+    ],
+    "type": "show",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Galaxy Cadets - Season 1",
+    "description": "Kids at a space academy learn teamwork the hard way.",
+    "releaseOffsetDays": 328,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-galaxy-cadets-season-1/400/600",
+    "genres": [
+      "Animation",
+      "Sci-Fi",
+      "Family"
+    ],
+    "type": "show",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Border Patrol - Season 2",
+    "description": "A special unit guards a remote stretch of the northern border.",
+    "releaseOffsetDays": 343,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-border-patrol-season-2/400/600",
+    "genres": [
+      "Action",
+      "Thriller",
+      "War"
+    ],
+    "type": "show",
+    "platform": "sonyliv"
+  },
+  {
+    "title": "Singing Stars - Season 6",
+    "description": "Young singers compete in a nationwide talent hunt.",
+    "releaseOffsetDays": 365,
+    "posterUrl": "https://picsum.photos/seed/sonyliv-singing-stars-season-6/400/600",
+    "genres": [
+      "Reality",
+      "Music"
+    ],
+    "type": "show",
+    "platform": "sonyliv"
+  }
+]
