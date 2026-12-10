@@ -17,6 +17,7 @@ function renderShell() {
         tagline={APP_TAGLINE}
         themePreference="system"
         onThemeChange={onThemeChange}
+        listCount={2}
       >
         <p>Child content</p>
       </AppShell>
@@ -52,6 +53,15 @@ describe('AppShell', () => {
     expect(homeLink.className).toContain('focus-visible:ring-2');
   });
 
+  it('links to My lists from the banner with the number of lists', () => {
+    renderShell();
+
+    const link = screen.getByRole('link', { name: 'My lists (2)' });
+    expect(screen.getByRole('banner')).toContainElement(link);
+    expect(link).toHaveAttribute('href', '/my-lists');
+    expect(link.className).toContain('focus-visible:ring-2');
+  });
+
   it('puts the theme switcher in the banner after the home link in tab order', async () => {
     const user = userEvent.setup();
     const { onThemeChange } = renderShell();
@@ -63,6 +73,8 @@ describe('AppShell', () => {
     await user.tab();
     await user.tab();
     expect(screen.getByRole('link', { name: APP_NAME })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('link', { name: 'My lists (2)' })).toHaveFocus();
     await user.tab();
     expect(screen.getByRole('radio', { name: 'System' })).toHaveFocus();
 

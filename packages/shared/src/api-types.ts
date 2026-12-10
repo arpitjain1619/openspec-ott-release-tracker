@@ -280,6 +280,7 @@ export interface operations {
           | 'Thriller'
           | 'War'
         )[];
+        id?: number[];
         q?: string | null;
         sort?: 'releaseDate' | '-releaseDate' | 'title' | '-title';
         page?: number;

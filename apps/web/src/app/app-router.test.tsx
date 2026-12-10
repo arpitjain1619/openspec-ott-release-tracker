@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,6 +7,7 @@ import { toReleaseDetail } from '../data-access/release.view-model';
 import { getRelease, listReleases } from '../data-access/releases.service';
 import { LocationProbe } from '../test/location-probe';
 import { releaseDetail, releaseListViewModel } from '../test/release-fixtures';
+import { renderWithWatchlists } from '../test/watchlist-fixtures';
 import { AppRoutes } from './app-router';
 
 vi.mock('../data-access/releases.service');
@@ -21,7 +22,7 @@ describe('AppRoutes', () => {
 
   it('opens a card on the detail page and returns to the same list view', async () => {
     const user = userEvent.setup();
-    render(
+    renderWithWatchlists(
       <MemoryRouter initialEntries={['/?type=show']}>
         <AppRoutes />
         <LocationProbe />
@@ -40,7 +41,7 @@ describe('AppRoutes', () => {
   });
 
   it('redirects unknown paths to the list', async () => {
-    render(
+    renderWithWatchlists(
       <MemoryRouter initialEntries={['/nowhere']}>
         <AppRoutes />
         <LocationProbe />
@@ -49,5 +50,17 @@ describe('AppRoutes', () => {
 
     expect(await screen.findByRole('heading', { name: 'Upcoming releases' })).toBeInTheDocument();
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/$/);
+  });
+
+  it('opens My lists on its own route', async () => {
+    renderWithWatchlists(
+      <MemoryRouter initialEntries={['/my-lists']}>
+        <AppRoutes />
+        <LocationProbe />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'My lists' })).toBeInTheDocument();
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/my-lists$/);
   });
 });

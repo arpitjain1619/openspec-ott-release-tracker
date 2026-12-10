@@ -61,6 +61,9 @@ def build_where(criteria: ReleaseCriteria) -> WhereClause:
             f"AND g.genre IN ({placeholders(len(request.genres))}))"
         )
         parameters.extend(request.genres)
+    if request.ids:
+        clauses.append(f"r.id IN ({placeholders(len(request.ids))})")
+        parameters.extend(request.ids)
     if request.search is not None:
         clauses.append(f"r.title LIKE ? ESCAPE '{LIKE_ESCAPE}'")
         parameters.append(f"%{escape_like(request.search)}%")

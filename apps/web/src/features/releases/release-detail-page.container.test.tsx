@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,13 +8,14 @@ import { toReleaseDetail } from '../../data-access/release.view-model';
 import { getRelease } from '../../data-access/releases.service';
 import { expectNoAxeViolations } from '../../test/axe';
 import { releaseDetail } from '../../test/release-fixtures';
+import { renderWithWatchlists } from '../../test/watchlist-fixtures';
 import { backHrefFrom, ReleaseDetailPageContainer } from './release-detail-page.container';
 
 vi.mock('../../data-access/releases.service');
 const getMock = vi.mocked(getRelease);
 
 function renderDetail(path: string, state?: unknown) {
-  return render(
+  return renderWithWatchlists(
     <MemoryRouter initialEntries={[{ pathname: path, state }]}>
       <Routes>
         <Route path="/releases/:releaseId" element={<ReleaseDetailPageContainer />} />
@@ -93,6 +94,22 @@ describe('ReleaseDetailPageContainer', () => {
     const backLink = screen.getByRole('link', { name: '← Back to results' });
     expect(backLink).toHaveFocus();
     expect(backLink).toHaveAttribute('href', '/?type=show&page=2');
+  });
+  it('saves the release to a new list from the detail page', async () => {
+    getMock.mockResolvedValue(toReleaseDetail(releaseDetail({ id: 12 })));
+    const user = userEvent.setup();
+    const { store } = renderDetail('/releases/12');
+
+    await user.click(await screen.findByRole('button', { name: 'Save to list, Monsoon Letters' }));
+    await user.click(screen.getByRole('button', { name: '+ New list' }));
+    await user.type(screen.getByRole('textbox', { name: 'List name' }), 'Weekend{Enter}');
+
+    expect(store.getSnapshot().lists).toEqual([
+      expect.objectContaining({ name: 'Weekend', entries: [{ id: 12, title: 'Monsoon Letters' }] }),
+    ]);
+    expect(
+      screen.getByRole('button', { name: 'Saved to 1 list, Monsoon Letters' }),
+    ).toBeInTheDocument();
   });
 });
 

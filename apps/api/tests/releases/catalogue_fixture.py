@@ -51,7 +51,14 @@ def create_catalogue_database() -> sqlite3.Connection:
 
 
 DEFAULT_REQUEST = ReleaseListRequest(
-    platforms=(), types=(), genres=(), search=None, sort="releaseDate", page=1, page_size=20
+    platforms=(),
+    types=(),
+    genres=(),
+    search=None,
+    ids=(),
+    sort="releaseDate",
+    page=1,
+    page_size=20,
 )
 
 

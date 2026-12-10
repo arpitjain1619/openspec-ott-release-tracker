@@ -14,6 +14,7 @@ def test_defaults() -> None:
     assert request.sort == "releaseDate"
     assert request.page == 1
     assert request.page_size == 20
+    assert request.ids == ()
 
 
 def test_accepts_repeated_values_and_trims_search() -> None:
@@ -33,6 +34,18 @@ def test_removes_duplicate_filter_values() -> None:
     assert request.types == ("show",)
 
 
+def test_accepts_repeated_ids_and_removes_duplicates() -> None:
+    request = ReleaseListQuery.model_validate({"id": [40, 12, 40]}).to_request()
+
+    assert request.ids == (40, 12)
+
+
+def test_accepts_the_maximum_number_of_ids() -> None:
+    request = ReleaseListQuery.model_validate({"id": list(range(1, 101))}).to_request()
+
+    assert len(request.ids) == 100
+
+
 @pytest.mark.parametrize(
     ("params", "field"),
     [
@@ -45,6 +58,9 @@ def test_removes_duplicate_filter_values() -> None:
         ({"pageSize": 101}, "pageSize"),
         ({"q": "x" * 101}, "q"),
         ({"q": "   "}, "q"),
+        ({"id": ["abc"]}, "id"),
+        ({"id": [0]}, "id"),
+        ({"id": list(range(1, 102))}, "id"),
     ],
 )
 def test_rejects_invalid_value(params: dict[str, object], field: str) -> None:

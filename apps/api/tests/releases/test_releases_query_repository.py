@@ -42,6 +42,10 @@ def test_lists_only_releases_inside_the_window(repository: ReleasesQueryReposito
         (replace(R, genres=("Drama", "Crime")), [1, 3, 5]),
         (replace(R, types=("show",), genres=("Drama", "Crime")), [3, 5]),
         (replace(R, types=("movie",), platforms=("netflix",)), [1]),
+        (replace(R, ids=(4, 1, 3)), [1, 3, 4]),
+        (replace(R, ids=(1, 999)), [1]),
+        (replace(R, ids=(7, 8)), []),
+        (replace(R, ids=(1, 2, 4), platforms=("netflix",)), [1, 4]),
     ],
 )
 def test_filters(
@@ -111,3 +115,10 @@ def test_finds_release_by_id_with_all_fields(repository: ReleasesQueryRepository
 
 def test_returns_none_for_unknown_id(repository: ReleasesQueryRepository) -> None:
     assert repository.find_by_id(999) is None
+
+
+def test_id_filter_counts_only_matching_releases(repository: ReleasesQueryRepository) -> None:
+    page = repository.find_page(criteria(replace(R, ids=(2, 3, 7, 999))))
+
+    assert [release.id for release in page.releases] == [2, 3]
+    assert page.total == 2

@@ -1,20 +1,22 @@
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import type { ReleaseCardViewModel } from '../../data-access/release.view-model';
 import { FOCUS_RING } from '../../ui/focus-ring';
 import { ReleasePoster } from './release-poster.component';
 
-export interface DetailLinkState {
-  readonly backSearch: string;
-}
+import type { DetailLinkState } from './back-link';
+
+export type { DetailLinkState } from './back-link';
 
 export interface ReleaseCardProps {
   readonly release: ReleaseCardViewModel;
   readonly linkState: DetailLinkState;
+  /** Sits above the card's full-size link overlay so using it never navigates. */
+  readonly saveSlot?: ReactNode;
 }
 
-function ReleaseCardComponent({ release, linkState }: ReleaseCardProps) {
+function ReleaseCardComponent({ release, linkState, saveSlot }: ReleaseCardProps) {
   return (
     <article className="group relative flex h-full flex-col gap-2">
       <div className="overflow-hidden rounded-md shadow-lg shadow-black/50 transition-transform duration-300 group-focus-within:scale-105 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
@@ -42,6 +44,7 @@ function ReleaseCardComponent({ release, linkState }: ReleaseCardProps) {
           </li>
         ))}
       </ul>
+      {saveSlot !== undefined && <div className="absolute right-2 top-2 z-10">{saveSlot}</div>}
     </article>
   );
 }

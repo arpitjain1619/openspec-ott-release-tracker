@@ -54,6 +54,13 @@ JioHotstar and SonyLIV for the next 12 months, and filter, search and sort them.
 - FR-11 Theme: visitors choose Light, Dark or System (default). System
         follows the device colour-scheme setting live; the choice is
         remembered in the visitor's browser only (no account, D6).
+- FR-12 Lists: visitors keep up to 5 named lists of up to 10 upcoming
+        releases each, in their own browser only (no account, D6). A save
+        menu on every card and detail page adds a release to one or more
+        lists; lists can be created, renamed and deleted (with
+        confirmation). "/my-lists" shows one list at a time, soonest
+        first, with a countdown, and keeps releases that are no longer
+        listed, labelled as such.
 
 ## Non-functional requirements
 - NFR-1 Accessibility: WCAG 2.1 AA.
@@ -64,7 +71,7 @@ JioHotstar and SonyLIV for the next 12 months, and filter, search and sort them.
 - NFR-5 Observability: GET /health, structured logs with request IDs.
 
 ## Out of scope (MVP)
-Accounts, watchlists, notifications, admin CRUD, trailers, cast/crew,
+Accounts, notifications, admin CRUD, trailers, cast/crew,
 episodes, regional dates, calendar view, deployment/CI, sports events.
 
 ## Appendix A - Genres

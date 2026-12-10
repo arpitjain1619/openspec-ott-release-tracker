@@ -30,6 +30,7 @@ class ReleaseListRequest:
     types: tuple[ReleaseType, ...]
     genres: tuple[Genre, ...]
     search: str | None
+    ids: tuple[int, ...]
     sort: SortOption
     page: int
     page_size: int

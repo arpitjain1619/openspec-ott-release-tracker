@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { jsonResponse, releaseDetail, releaseListDto } from '../test/release-fixtures';
 import { DEFAULT_RELEASE_QUERY, toReleaseSearchParams } from './release-query';
 import { formatReleaseDate, toReleaseCard } from './release.view-model';
-import { getRelease, listReleases } from './releases.service';
+import { getRelease, listReleases, listReleasesByIds } from './releases.service';
 
 const signal = new AbortController().signal;
 
@@ -81,5 +81,31 @@ describe('releases service', () => {
 
     expect(release.id).toBe(12);
     expect(release.description).toBe('A postman delivers old letters.');
+  });
+
+  it('lists releases by id with one id parameter each and a matching page size', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(jsonResponse(releaseListDto(2))));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const list = await listReleasesByIds([40, 12], signal);
+
+    expect(String((fetchMock.mock.calls[0] as unknown[])[0])).toBe(
+      'http://api.test/api/v1/releases?id=40&id=12&pageSize=2',
+    );
+    expect(list.releases).toHaveLength(2);
+  });
+
+  it('refuses an empty or oversized id list without a request', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(listReleasesByIds([], signal)).rejects.toThrow(RangeError);
+    await expect(
+      listReleasesByIds(
+        Array.from({ length: 101 }, (_, i) => i + 1),
+        signal,
+      ),
+    ).rejects.toThrow(RangeError);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

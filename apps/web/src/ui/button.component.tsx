@@ -1,13 +1,10 @@
-import { memo, type ButtonHTMLAttributes } from 'react';
+import { type ComponentPropsWithRef, memo } from 'react';
 
 import { FOCUS_RING } from './focus-ring';
 
 export type ButtonVariant = 'primary' | 'secondary';
 
-export interface ButtonProps extends Omit<
-  ButtonHTMLAttributes<HTMLButtonElement>,
-  'type' | 'className'
-> {
+export interface ButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'type' | 'className'> {
   readonly variant?: ButtonVariant;
 }
 

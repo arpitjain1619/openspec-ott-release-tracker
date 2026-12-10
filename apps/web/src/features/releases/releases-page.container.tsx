@@ -12,6 +12,12 @@ import { SearchBox } from './search-box.component';
 import { SortSelect } from './sort-select.component';
 import { useReleaseList } from './use-release-list.hook';
 import { useReleaseListQuery } from './use-release-list-query.hook';
+import { SaveMenuContainer } from '../watchlist/save-menu.container';
+import type { RenderSaveSlot } from './save-slot';
+
+const renderCardSaveMenu: RenderSaveSlot = (release) => (
+  <SaveMenuContainer releaseId={release.id} releaseTitle={release.title} />
+);
 
 function totalOf(state: AsyncState<{ readonly total: number }>): number | null {
   if (state.status === 'success') {
@@ -61,6 +67,7 @@ export function ReleasesPageContainer() {
           linkState={linkState}
           onRetry={retry}
           onClearFilters={resetQuery}
+          renderSaveSlot={renderCardSaveMenu}
         />
       }
       pagination={
