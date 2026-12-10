@@ -1,0 +1,16 @@
+{
+  "name": "@ott/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "setup": "sh scripts/setup.sh",
+    "dev": ".venv/bin/uvicorn ott_api.main:create_app --factory --reload --no-access-log",
+    "lint": ".venv/bin/ruff check . && .venv/bin/ruff format --check .",
+    "format": ".venv/bin/ruff format . && .venv/bin/ruff check --fix .",
+    "typecheck": ".venv/bin/mypy",
+    "test": ".venv/bin/pytest",
+    "db:migrate": ".venv/bin/python -m ott_api.migrations.migrate_cli",
+    "db:seed": ".venv/bin/python -m ott_api.releases.releases_import_cli ../../seed/releases.json",
+    "openapi": ".venv/bin/python -m ott_api.openapi_export_cli ../../packages/shared/openapi.json"
+  }
+}

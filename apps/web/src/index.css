@@ -1,0 +1,4 @@
+/* Tailwind entry point: the only stylesheet. Styling lives in JSX utility classes. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

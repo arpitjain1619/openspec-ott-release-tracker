@@ -1,0 +1,41 @@
+# Dependencies and virtual environments
+node_modules/
+.venv/
+
+# Build output and caches
+dist/
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Local databases
+data/
+*.sqlite
+*.sqlite3
+
+# SQLite side files written next to a database
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Test coverage and logs
+coverage/
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
