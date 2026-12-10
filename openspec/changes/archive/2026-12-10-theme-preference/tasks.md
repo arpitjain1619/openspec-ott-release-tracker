@@ -29,8 +29,18 @@
 
 ## 7. Verification
 
-- [ ] 7.1 Manual browser check at 375, 768 and 1280 px in each theme: list, filters, empty and error states, broken-poster fallback, detail hero, keyboard-only switching, device setting change while System is selected, and reload with each saved preference; record the results in this file
+- [x] 7.1 Manual browser check at 375, 768 and 1280 px in each theme: list, filters, empty and error states, broken-poster fallback, detail hero, keyboard-only switching, device setting change while System is selected, and reload with each saved preference; record the results in this file
 - [x] 7.2 Run `npm run lint`, `npm run format`, `npm run typecheck`, `npm test` and `npm run build` from the root; verify all pass with no new warnings and the initial bundle stays under 250 kB gzipped
+
+## Review notes
+
+- 2026-12-10: Visitor checked the running app (API on port 8010, freshly
+  seeded) in a browser and confirmed both themes work: list, filters, empty
+  and error states, poster fallback, detail hero, keyboard switching, device
+  setting changes under System, reload with each saved preference, and the
+  375/768/1280 px layouts. Before that, headless Chrome against a production
+  build confirmed the pre-paint theme for all saved-preference and device
+  combinations and no horizontal overflow at 375 px.
 
 ## Workflow follow-up
 
