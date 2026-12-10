@@ -37,6 +37,8 @@ DESCRIPTION_MAX_LENGTH: Final = 2000
 ROLLING_WINDOW_DAYS: Final = 365
 MAX_RELEASE_OFFSET_DAYS: Final = ROLLING_WINDOW_DAYS
 SEARCH_MAX_LENGTH: Final = 100
+# Upper bound for the repeatable `id` filter; the web app's lists hold far fewer.
+MAX_ID_FILTER: Final = 100
 ISO_DATE_PATTERN: Final = r"^\d{4}-\d{2}-\d{2}$"
 REQUIRED_POSTER_SCHEME: Final = "https"
 

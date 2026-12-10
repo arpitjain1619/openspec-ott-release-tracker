@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,6 +9,8 @@ import { listReleases } from '../../data-access/releases.service';
 import { expectNoAxeViolations } from '../../test/axe';
 import { LocationProbe } from '../../test/location-probe';
 import { releaseListViewModel } from '../../test/release-fixtures';
+import { renderWithWatchlists, savedList } from '../../test/watchlist-fixtures';
+import type { Watchlist } from '../watchlist/watchlist';
 import { EMPTY_MESSAGE } from './release-grid.component';
 import { ReleasesPageContainer } from './releases-page.container';
 import { SEARCH_DEBOUNCE_MS } from './use-debounced-value.hook';
@@ -16,12 +18,13 @@ import { SEARCH_DEBOUNCE_MS } from './use-debounced-value.hook';
 vi.mock('../../data-access/releases.service');
 const listMock = vi.mocked(listReleases);
 
-function renderPage(url = '/') {
-  return render(
+function renderPage(url = '/', lists: Watchlist[] = []) {
+  return renderWithWatchlists(
     <MemoryRouter initialEntries={[url]}>
       <ReleasesPageContainer />
       <LocationProbe />
     </MemoryRouter>,
+    lists,
   );
 }
 
@@ -136,5 +139,23 @@ describe('ReleasesPageContainer', () => {
 
     expect(screen.getByRole('heading', { name: 'Upcoming releases' })).toHaveFocus();
     expect(screen.getByTestId('location')).toHaveTextContent('/?page=2');
+  });
+
+  it('saves from a card without navigating, after the card link in Tab order', async () => {
+    const user = userEvent.setup();
+    const { store, container } = renderPage('/', [savedList('w', 'Weekend')]);
+    await screen.findByText('72 releases found');
+    const link = screen.getByRole('link', { name: 'Release 1' });
+    const save = screen.getByRole('button', { name: 'Save Release 1 to a list' });
+
+    link.focus();
+    await user.tab();
+    expect(save).toHaveFocus();
+    await user.click(save);
+    await user.click(screen.getByRole('checkbox', { name: 'Weekend' }));
+
+    expect(screen.getByTestId('location')).toHaveTextContent(/^\/$/);
+    expect(store.getSnapshot().lists[0]?.entries).toEqual([{ id: 1, title: 'Release 1' }]);
+    await expectNoAxeViolations(container);
   });
 });

@@ -13,6 +13,12 @@ const ReleaseDetailPage = lazy(() =>
   })),
 );
 
+const MyListsPage = lazy(() =>
+  import('../features/watchlist/my-lists-page.container').then((module) => ({
+    default: module.MyListsPageContainer,
+  })),
+);
+
 function PageLoading() {
   return (
     <p role="status" className="text-muted">
@@ -27,6 +33,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<ReleasesPage />} />
         <Route path="/releases/:releaseId" element={<ReleaseDetailPage />} />
+        <Route path="/my-lists" element={<MyListsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>

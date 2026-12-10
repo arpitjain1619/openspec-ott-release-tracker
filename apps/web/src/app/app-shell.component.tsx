@@ -2,6 +2,7 @@ import { memo, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { FOCUS_RING } from '../ui/focus-ring';
+import type { DetailLinkState } from '../features/releases/back-link';
 import type { ThemePreference } from './theme/theme';
 import { ThemeSwitcher } from './theme/theme-switcher.component';
 
@@ -12,6 +13,10 @@ export interface AppShellProps {
   readonly tagline: string;
   readonly themePreference: ThemePreference;
   readonly onThemeChange: (preference: ThemePreference) => void;
+  /** Number of saved lists, shown in the header link. */
+  readonly listCount: number;
+  /** The release list view to return to from My lists. */
+  readonly listsLinkState?: DetailLinkState;
   readonly children?: ReactNode;
 }
 
@@ -20,6 +25,8 @@ function AppShellComponent({
   tagline,
   themePreference,
   onThemeChange,
+  listCount,
+  listsLinkState,
   children,
 }: AppShellProps) {
   return (
@@ -43,6 +50,13 @@ function AppShellComponent({
           <p className="w-fit rounded bg-surface px-2 py-0.5 text-xs font-medium text-muted sm:ml-auto">
             Sample data: titles and dates are fictional
           </p>
+          <Link
+            to="/my-lists"
+            state={listsLinkState}
+            className={`w-fit shrink-0 rounded text-sm font-semibold text-ink underline-offset-4 hover:underline ${FOCUS_RING}`}
+          >
+            My lists ({listCount})
+          </Link>
           {/* Own line below sm (the header is a column there), end of the row from sm up. */}
           <div className="mt-2 shrink-0 sm:mt-0">
             <ThemeSwitcher preference={themePreference} onChange={onThemeChange} />

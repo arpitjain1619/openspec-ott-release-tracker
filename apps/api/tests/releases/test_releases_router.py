@@ -98,6 +98,42 @@ def test_searches_and_sorts(client: TestClient) -> None:
     assert listed_ids(response.json()) == [2, 1]
 
 
+def test_lists_requested_ids_in_date_order(client: TestClient) -> None:
+    response = client.get(f"{RELEASES_PATH}?id=4&id=1&id=3")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert listed_ids(body) == [1, 3, 4]
+    assert body["meta"]["total"] == 3
+
+
+def test_skips_unknown_and_out_of_window_ids(client: TestClient) -> None:
+    body = client.get(f"{RELEASES_PATH}?id=1&id=7&id=999").json()
+
+    assert listed_ids(body) == [1]
+    assert body["meta"]["total"] == 1
+
+
+def test_returns_empty_data_when_no_id_matches(client: TestClient) -> None:
+    body = client.get(f"{RELEASES_PATH}?id=7&id=8").json()
+
+    assert body["data"] == []
+    assert body["meta"]["total"] == 0
+
+
+def test_lists_a_duplicate_id_once(client: TestClient) -> None:
+    body = client.get(f"{RELEASES_PATH}?id=1&id=1").json()
+
+    assert listed_ids(body) == [1]
+    assert body["meta"]["total"] == 1
+
+
+def test_combines_ids_with_other_filters(client: TestClient) -> None:
+    response = client.get(f"{RELEASES_PATH}?id=1&id=2&platform=netflix")
+
+    assert listed_ids(response.json()) == [1]
+
+
 def test_pages_past_the_end_return_empty_data(large_client: TestClient) -> None:
     body = large_client.get(RELEASES_PATH, params={"page": 5}).json()
 
@@ -122,6 +158,9 @@ def test_second_page_holds_the_remaining_releases(large_client: TestClient) -> N
         ("pageSize=101", "pageSize"),
         ("page=0", "page"),
         ("q=" + "x" * 101, "q"),
+        ("id=abc", "id"),
+        ("id=0", "id"),
+        ("&".join(f"id={number}" for number in range(1, 102)), "id"),
     ],
 )
 def test_invalid_query_returns_400_shape(

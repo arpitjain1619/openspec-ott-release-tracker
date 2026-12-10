@@ -6,6 +6,7 @@ import { Button } from '../../ui/button.component';
 import { FOCUS_RING } from '../../ui/focus-ring';
 import type { AsyncState } from './async-state';
 import { ReleaseDetail } from './release-detail.component';
+import type { RenderSaveSlot } from './save-slot';
 
 export const NOT_FOUND_HEADING = 'Release not found';
 
@@ -13,9 +14,10 @@ export interface ReleaseDetailViewProps {
   readonly state: AsyncState<ReleaseDetailViewModel>;
   readonly backHref: string;
   readonly onRetry: () => void;
+  readonly renderSaveSlot?: RenderSaveSlot;
 }
 
-function DetailBody({ state, onRetry }: Omit<ReleaseDetailViewProps, 'backHref'>) {
+function DetailBody({ state, onRetry, renderSaveSlot }: Omit<ReleaseDetailViewProps, 'backHref'>) {
   switch (state.status) {
     case 'loading':
     case 'empty':
@@ -43,11 +45,21 @@ function DetailBody({ state, onRetry }: Omit<ReleaseDetailViewProps, 'backHref'>
         </div>
       );
     case 'success':
-      return <ReleaseDetail release={state.data} />;
+      return (
+        <ReleaseDetail
+          release={state.data}
+          {...(renderSaveSlot && { saveSlot: renderSaveSlot(state.data) })}
+        />
+      );
   }
 }
 
-function ReleaseDetailViewComponent({ state, backHref, onRetry }: ReleaseDetailViewProps) {
+function ReleaseDetailViewComponent({
+  state,
+  backHref,
+  onRetry,
+  renderSaveSlot,
+}: ReleaseDetailViewProps) {
   return (
     <div className="flex flex-col gap-6">
       <Link
@@ -56,7 +68,7 @@ function ReleaseDetailViewComponent({ state, backHref, onRetry }: ReleaseDetailV
       >
         ← Back to results
       </Link>
-      <DetailBody state={state} onRetry={onRetry} />
+      <DetailBody state={state} onRetry={onRetry} {...(renderSaveSlot && { renderSaveSlot })} />
     </div>
   );
 }

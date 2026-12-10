@@ -4,12 +4,14 @@ import type { ReleaseListViewModel } from '../../data-access/release.view-model'
 import { Button } from '../../ui/button.component';
 import type { AsyncState } from './async-state';
 import { type DetailLinkState, ReleaseCard } from './release-card.component';
+import type { RenderSaveSlot } from './save-slot';
 
 export interface ReleaseGridProps {
   readonly state: AsyncState<ReleaseListViewModel>;
   readonly linkState: DetailLinkState;
   readonly onRetry: () => void;
   readonly onClearFilters: () => void;
+  readonly renderSaveSlot?: RenderSaveSlot;
 }
 
 export const EMPTY_MESSAGE = 'No upcoming releases match your filters.';
@@ -34,7 +36,13 @@ function LoadingGrid() {
   );
 }
 
-function ReleaseGridComponent({ state, linkState, onRetry, onClearFilters }: ReleaseGridProps) {
+function ReleaseGridComponent({
+  state,
+  linkState,
+  onRetry,
+  onClearFilters,
+  renderSaveSlot,
+}: ReleaseGridProps) {
   switch (state.status) {
     case 'loading':
     case 'not-found':
@@ -67,7 +75,11 @@ function ReleaseGridComponent({ state, linkState, onRetry, onClearFilters }: Rel
         <ul aria-busy="false" className={GRID_CLASSES}>
           {state.data.releases.map((release) => (
             <li key={release.id}>
-              <ReleaseCard release={release} linkState={linkState} />
+              <ReleaseCard
+                release={release}
+                linkState={linkState}
+                {...(renderSaveSlot && { saveSlot: renderSaveSlot(release) })}
+              />
             </li>
           ))}
         </ul>

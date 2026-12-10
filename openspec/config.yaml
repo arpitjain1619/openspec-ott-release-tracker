@@ -18,7 +18,7 @@ context: |
   - Data enters only via a curated JSON seed/import script. No admin UI,
     no auth, no scraping or live sync (D1, D6).
 
-  Out of scope for the MVP (do not spec or task these): accounts, watchlists,
+  Out of scope for the MVP (do not spec or task these): accounts,
   notifications, admin CRUD, trailers, cast/crew, episodes, regional dates,
   calendar view, deployment/CI.
 
@@ -244,7 +244,9 @@ context: |
     AND across params, duplicates ignored), q (1-100 chars, title-only,
     case-insensitive substring, LIKE wildcards escaped), sort (releaseDate
     | -releaseDate | title | -title, default releaseDate), page (>= 1),
-    pageSize (1-100, default 20). Unknown params are a 400.
+    pageSize (1-100, default 20), id (repeatable positive integer, at
+    most MAX_ID_FILTER = 100, duplicates ignored; unknown or out-of-window
+    ids are simply not returned). Unknown params are a 400.
   - Every ORDER BY ends with id ASC as the tiebreaker; titles sort
     COLLATE NOCASE. Only rows inside the rolling window are returned,
     including by id (outside the window is a 404).
@@ -265,8 +267,8 @@ context: |
     (containers, hooks, presentational components), src/ui (button with
     primary/secondary variants, focus-ring constant, use-document-title),
     src/test (setup, axe helper, fixtures, location probe).
-  - Routes: "/" list, "/releases/:releaseId" detail, anything else
-    redirects to "/". A non-numeric id shows not-found without a request.
+  - Routes: "/" list, "/releases/:releaseId" detail, "/my-lists" saved
+    lists (FR-12), anything else redirects to "/". A non-numeric id shows not-found without a request.
   - URL params mirror the API names (platform, type, genre, q, sort,
     page) and only non-default values are written. Invalid values are
     dropped on read. Changing filters, search or sort resets page to 1.
@@ -283,6 +285,28 @@ context: |
     2 columns on mobile, more at sm/lg/xl. Aspect ratio 2:3 for posters.
   - Image fallback: a dark gradient box showing the title, used when the
     URL is null or the image fails to load.
+
+  Lists (FR-12, src/features/watchlist):
+  - Up to MAX_LISTS = 5 named lists (1-40 chars, unique ignoring case) of
+    up to MAX_ENTRIES_PER_LIST = 10 releases; a visitor starts with none.
+    Stored in localStorage under "ott-watchlists" as
+    { version: 1, lists: [{ id, name, entries: [{ id, title }] }] }; list
+    ids come from crypto.randomUUID(). Invalid stored data is dropped,
+    unavailable storage still works for the visit, and the "storage"
+    event keeps other tabs in step.
+  - One store (createWatchlistStore + WatchlistProvider + useWatchlists,
+    via useSyncExternalStore) feeds the save menus, the header link
+    "My lists (n)" (n = number of lists) and the page.
+  - Save menu: a bookmark disclosure button ("Save <title> to a list"),
+    filled when saved anywhere, opening a checklist of lists plus
+    "New list"; full lists are disabled and marked "(full)". Escape or an
+    outside click closes it and returns focus. Releases components take
+    a save slot, so they never import the watchlist feature.
+  - "/my-lists": tabs per list with the selected id in ?list=<id>
+    (unknown id falls back to the first, via replace), rename and inline
+    delete confirmation, one GET /releases?id=..&pageSize=n per list,
+    rows soonest first with "today" / "tomorrow" / "in N days" (UTC),
+    then "No longer listed" rows using the saved title.
 
   Visual theme (streaming-service style, no real brand assets):
   - Light, Dark and System themes (FR-11). System is the default and

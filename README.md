@@ -69,6 +69,25 @@ Their values are defined once in `themePalettes` in
 `apps/web/tailwind.config.ts`; `src/app/design-tokens.test.ts` checks every
 pair for WCAG AA contrast in both themes.
 
+### My lists
+
+Save releases into up to **5 named lists** of up to **10 releases** each. Use
+the bookmark button on any card (or "Save to list" on a detail page) to tick
+the lists a release belongs to, or create a new list from the same menu.
+**My lists (n)** in the header opens `/my-lists`, which shows one list at a
+time (the selected list is in the URL as `?list=<id>`), soonest release first,
+with a countdown. From there you can rename or delete a list (deleting asks
+first) and remove releases.
+
+Lists are saved in this browser only (localStorage key `ott-watchlists`); there
+is no account and nothing is sent to the server except the ids needed to show a
+list. A release that has passed or left the 12-month window stays in its list,
+labelled "No longer listed", until you remove it.
+
+Re-seeding the database can renumber releases, so saved entries may then show
+as "No longer listed" or point at a different release. Clear site data (or the
+`ott-watchlists` key) after re-seeding to start fresh.
+
 ### Using a different API port
 
 If port 8000 is taken (for example by another web server), run the API on
@@ -110,6 +129,7 @@ a detail request for a release outside that window is a 404.
 | `sort`     | `releaseDate`, `-releaseDate`, `title`, `-title` (ties by id) | `releaseDate` |
 | `page`     | integer >= 1                                              | `1`           |
 | `pageSize` | integer 1-100                                             | `20`          |
+| `id`       | release id (integer >= 1); repeat for several, at most 100 | all           |
 
 Examples (default port 8000):
 
@@ -118,6 +138,7 @@ curl "http://localhost:8000/api/v1/releases"
 curl "http://localhost:8000/api/v1/releases?platform=netflix&platform=sonyliv&type=show"
 curl "http://localhost:8000/api/v1/releases?genre=Drama&genre=Crime&q=monsoon&sort=-releaseDate"
 curl "http://localhost:8000/api/v1/releases?pageSize=5&page=2&sort=title"
+curl "http://localhost:8000/api/v1/releases?id=4&id=12&pageSize=2"
 curl "http://localhost:8000/api/v1/releases/1"
 ```
 

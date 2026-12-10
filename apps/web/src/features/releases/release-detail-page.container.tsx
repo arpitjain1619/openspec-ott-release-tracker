@@ -1,26 +1,24 @@
 import { useLocation, useParams } from 'react-router';
 
 import { useDocumentTitle } from '../../ui/use-document-title.hook';
+import { SaveMenuContainer } from '../watchlist/save-menu.container';
 import type { AsyncState } from './async-state';
+import { backHrefFrom } from './back-link';
 import { NOT_FOUND_HEADING, ReleaseDetailView } from './release-detail-view.component';
+import type { RenderSaveSlot } from './save-slot';
 import { useRelease } from './use-release.hook';
 
 const POSITIVE_INTEGER = /^[1-9]\d*$/;
 const LOADING_TITLE = 'Release';
 
+const renderDetailSaveMenu: RenderSaveSlot = (release) => (
+  <SaveMenuContainer releaseId={release.id} releaseTitle={release.title} variant="labelled" />
+);
+
+export { backHrefFrom } from './back-link';
+
 export function parseReleaseId(value: string | undefined): number | null {
   return value !== undefined && POSITIVE_INTEGER.test(value) ? Number(value) : null;
-}
-
-/** The list's query string, passed by the card link, so Back restores the list view. */
-export function backHrefFrom(state: unknown): string {
-  if (typeof state === 'object' && state !== null && 'backSearch' in state) {
-    const { backSearch } = state;
-    if (typeof backSearch === 'string' && (backSearch === '' || backSearch.startsWith('?'))) {
-      return `/${backSearch}`;
-    }
-  }
-  return '/';
 }
 
 function pageTitleOf(state: AsyncState<{ readonly title: string }>): string {
@@ -38,6 +36,11 @@ export function ReleaseDetailPageContainer() {
   useDocumentTitle(pageTitleOf(state));
 
   return (
-    <ReleaseDetailView state={state} backHref={backHrefFrom(location.state)} onRetry={retry} />
+    <ReleaseDetailView
+      state={state}
+      backHref={backHrefFrom(location.state)}
+      onRetry={retry}
+      renderSaveSlot={renderDetailSaveMenu}
+    />
   );
 }
