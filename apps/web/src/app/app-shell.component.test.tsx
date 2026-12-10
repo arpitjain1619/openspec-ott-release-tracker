@@ -1,20 +1,28 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { expectNoAxeViolations } from '../test/axe';
 import { AppShell, MAIN_CONTENT_ID } from './app-shell.component';
 import { APP_NAME, APP_TAGLINE } from './app.container';
+import type { ThemePreference } from './theme/theme';
 
 function renderShell() {
-  return render(
+  const onThemeChange = vi.fn<(preference: ThemePreference) => void>();
+  const view = render(
     <MemoryRouter>
-      <AppShell appName={APP_NAME} tagline={APP_TAGLINE}>
+      <AppShell
+        appName={APP_NAME}
+        tagline={APP_TAGLINE}
+        themePreference="system"
+        onThemeChange={onThemeChange}
+      >
         <p>Child content</p>
       </AppShell>
     </MemoryRouter>,
   );
+  return { ...view, onThemeChange };
 }
 
 describe('AppShell', () => {
@@ -42,5 +50,23 @@ describe('AppShell', () => {
     expect(homeLink).toHaveFocus();
     expect(homeLink).toHaveAttribute('href', '/');
     expect(homeLink.className).toContain('focus-visible:ring-2');
+  });
+
+  it('puts the theme switcher in the banner after the home link in tab order', async () => {
+    const user = userEvent.setup();
+    const { onThemeChange } = renderShell();
+
+    const banner = screen.getByRole('banner');
+    expect(banner).toContainElement(screen.getByRole('group', { name: 'Theme' }));
+    expect(screen.getByRole('radio', { name: 'System' })).toBeChecked();
+
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole('link', { name: APP_NAME })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('radio', { name: 'System' })).toHaveFocus();
+
+    await user.keyboard('{ArrowLeft}');
+    expect(onThemeChange).toHaveBeenLastCalledWith('dark');
   });
 });

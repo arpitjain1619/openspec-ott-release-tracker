@@ -18,7 +18,7 @@ function ReleasePosterComponent({ title, posterUrl }: ReleasePosterProps) {
       <div
         role="img"
         aria-label={`No poster available for ${title}`}
-        className={`${POSTER_BOX} flex items-end bg-gradient-to-t from-black to-placeholder p-3 text-left text-sm font-bold text-placeholder-ink`}
+        className={`${POSTER_BOX} flex items-end bg-gradient-to-t from-placeholder-deep to-placeholder p-3 text-left text-sm font-bold text-placeholder-ink`}
       >
         <span aria-hidden="true">{title}</span>
       </div>

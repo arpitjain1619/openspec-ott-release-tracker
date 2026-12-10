@@ -57,6 +57,18 @@ Open http://localhost:5173:
 - **`/releases/:id`** shows one release with its full description. "Back to
   results" returns to the list exactly as you left it.
 
+### Theme
+
+The header has a **Theme** control with Light, Dark and System. System is the
+default and follows your device's light/dark setting, switching live when it
+changes. Your choice is saved in this browser only (localStorage key
+`ott-theme-preference`); clear site data to reset it.
+
+Both themes use the same colour token names (`bg-canvas`, `text-ink`, ...).
+Their values are defined once in `themePalettes` in
+`apps/web/tailwind.config.ts`; `src/app/design-tokens.test.ts` checks every
+pair for WCAG AA contrast in both themes.
+
 ### Using a different API port
 
 If port 8000 is taken (for example by another web server), run the API on

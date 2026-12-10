@@ -5,6 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Upcoming releases on Netflix, JioHotstar and SonyLIV." />
     <title>OTT Release Tracker</title>
+    <!--
+      Pre-paint theme: runs before the bundle so a saved or device dark theme never
+      flashes light. Mirrors src/app/theme/theme.ts; index-html-theme-script.test.ts
+      keeps the storage key, values and class in step.
+    -->
+    <script>
+      (function () {
+        var preference = 'system';
+        try {
+          var stored = window.localStorage.getItem('ott-theme-preference');
+          if (stored === 'light' || stored === 'dark' || stored === 'system') {
+            preference = stored;
+          }
+        } catch (error) {
+          // Storage blocked: follow the device for this visit.
+        }
+        var prefersDark =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (preference === 'dark' || (preference === 'system' && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

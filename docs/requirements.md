@@ -51,6 +51,9 @@ JioHotstar and SonyLIV for the next 12 months, and filter, search and sort them.
         reachable by URL.
 - FR-10 Import: a script loads and validates a JSON seed file and rejects
         invalid rows with clear errors.
+- FR-11 Theme: visitors choose Light, Dark or System (default). System
+        follows the device colour-scheme setting live; the choice is
+        remembered in the visitor's browser only (no account, D6).
 
 ## Non-functional requirements
 - NFR-1 Accessibility: WCAG 2.1 AA.
