@@ -12,7 +12,7 @@ export interface ButtonProps extends Omit<
 }
 
 const VARIANT_CLASSES: Readonly<Record<ButtonVariant, string>> = {
-  primary: 'bg-accent-strong text-ink hover:bg-accent-strong/90',
+  primary: 'bg-accent-strong text-on-accent hover:bg-accent-strong/90',
   secondary: 'bg-surface text-ink hover:bg-placeholder',
 };
 

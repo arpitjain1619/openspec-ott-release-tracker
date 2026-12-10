@@ -285,17 +285,32 @@ context: |
     URL is null or the image fails to load.
 
   Visual theme (streaming-service style, no real brand assets):
-  - Dark theme. Tokens: canvas #141414, surface #1f1f1f, ink #ffffff,
-    muted #b3b3b3, accent #e50914 (decoration, bold large app name, focus
-    ring), accent-strong #b20710 (primary button backgrounds; white on
-    #e50914 fails AA for small text), placeholder #2f2f2f,
-    placeholder-ink #e5e5e5. A test asserts AA contrast for every text
-    pair and 3:1 for the focus ring.
+  - Light, Dark and System themes (FR-11). System is the default and
+    follows prefers-color-scheme live; the choice is stored in
+    localStorage under "ott-theme-preference". The `dark` class on <html>
+    switches themes; an inline script in index.html sets it before first
+    paint.
+  - Tokens are defined once per theme in `themePalettes` in
+    tailwind.config.ts and emitted as CSS variables (RGB channels, so
+    opacity modifiers work). Components use token classes only.
+    Token: dark / light
+      canvas #141414 / #f5f5f5, surface #1f1f1f / #ffffff,
+      ink #ffffff / #141414, muted #b3b3b3 / #595959,
+      accent #e50914 (both; large bold app name and focus ring only),
+      accent-strong #b20710 (both; primary button background),
+      on-accent #ffffff (both; text on accent-strong),
+      chrome #000000 / #ffffff (header gradient start),
+      placeholder #2f2f2f / #e5e5e5, placeholder-deep #000000 / #c4c4c4,
+      placeholder-ink #e5e5e5 / #262626.
+    A test asserts AA contrast for every text pair in both palettes and
+    3:1 for the focus ring and accent text. Shadows may use black.
   - Never use any streaming service's logo, wordmark or name as branding.
-  - Home: header with black-to-canvas gradient and a bold uppercase red
-    app name; borderless poster cards that zoom slightly on hover/focus
+  - Header: gradient from chrome to canvas, bold uppercase red app name,
+    tagline, sample-data note, then a "Theme" segmented control (native
+    radios; selected option red with white text).
+  - Home: borderless poster cards that zoom slightly on hover/focus
     (disabled for reduced motion); metadata line "date · platform ·
-    type"; genre pills; red primary buttons; dark inputs.
+    type"; genre pills; red primary buttons; surface-coloured inputs.
   - Detail: hero with a blurred, dimmed copy of the poster behind it, the
     poster, a large title, a metadata list (release date, platform, type,
     genres) and the description.
